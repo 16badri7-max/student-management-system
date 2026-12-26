@@ -5,9 +5,9 @@ import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
 
 const ROLE_TABS = [
-  { id: 'student', label: 'Student', icon: BookOpen, email: 'student@sms.edu' },
-  { id: 'faculty', label: 'Faculty', icon: UserCheck, email: 'faculty@sms.edu' },
-  { id: 'admin', label: 'Admin', icon: Shield, email: 'admin@sms.edu' },
+  { id: 'student', label: 'Student', icon: BookOpen, email: 'student@sms.edu', password: 'Password@123' },
+  { id: 'faculty', label: 'Faculty', icon: UserCheck, email: 'faculty@sms.edu', password: 'Password@123' },
+  { id: 'admin', label: 'Admin', icon: Shield, email: 'admin@sms.edu', password: 'Password@123' },
 ];
 
 export default function AuthPage() {
@@ -17,7 +17,10 @@ export default function AuthPage() {
   const [departments, setDepartments] = useState([]);
   const [submitting, setSubmitting] = useState(false);
 
-  const [loginForm, setLoginForm] = useState({ email: '', password: '' });
+  const [loginForm, setLoginForm] = useState({
+    email: ROLE_TABS[0].email,
+    password: ROLE_TABS[0].password,
+  });
   const [regForm, setRegForm] = useState({
     name: '',
     email: '',
@@ -73,7 +76,7 @@ export default function AuthPage() {
   const fillDemo = (roleObj) => {
     setSelectedRole(roleObj.id);
     setMode('login');
-    setLoginForm({ email: roleObj.email, password: 'Password@123' });
+    setLoginForm({ email: roleObj.email, password: roleObj.password });
   };
 
   return (
@@ -115,6 +118,7 @@ export default function AuthPage() {
                 >
                   <span className="block text-xs font-semibold">{r.label}</span>
                   <span className="block text-[10px] text-indigo-200 truncate">{r.email}</span>
+                  <span className="block text-[10px] text-indigo-100/90 truncate">Pass: {r.password}</span>
                 </button>
               ))}
             </div>
@@ -146,7 +150,7 @@ export default function AuthPage() {
                     <button
                       key={r.id}
                       type="button"
-                      onClick={() => setSelectedRole(r.id)}
+                      onClick={() => fillDemo(r)}
                       className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-sm font-semibold transition-all ${
                         active
                           ? 'bg-white text-indigo-600 shadow-sm'
