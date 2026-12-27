@@ -51,7 +51,10 @@ export default function AuthPage() {
       await login(loginForm.email, loginForm.password, selectedRole);
       toast.success(`Welcome back!`);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Login failed');
+      const msg = !err.response
+        ? 'Unable to reach the server. Please check your connection or API configuration.'
+        : err.response?.data?.message || 'Login failed';
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
@@ -67,7 +70,10 @@ export default function AuthPage() {
       });
       toast.success('Student account created!');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Registration failed');
+      const msg = !err.response
+        ? 'Unable to reach the server. Please check your connection or API configuration.'
+        : err.response?.data?.message || 'Registration failed';
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }

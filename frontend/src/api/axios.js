@@ -1,9 +1,23 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const resolveApiUrl = () => {
+  const rawUrl = import.meta.env.VITE_API_URL?.trim();
+  if (rawUrl) {
+    const cleaned = rawUrl.replace(/\/+$/, '');
+    return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+  }
+  if (import.meta.env.PROD) {
+    console.error('VITE_API_URL is not configured for production.');
+    return '/api';
+  }
+  return 'http://localhost:5000/api';
+};
+
+const API_URL = resolveApiUrl();
 
 const api = axios.create({
   baseURL: API_URL,
+  timeout: 45000,
   headers: {
     'Content-Type': 'application/json',
   },
