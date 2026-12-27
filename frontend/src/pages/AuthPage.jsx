@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { GraduationCap, Shield, BookOpen, UserCheck, ArrowRight, Loader2 } from 'lucide-react';
+import { GraduationCap, Shield, BookOpen, UserCheck, ArrowRight, ArrowLeft, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/axios';
@@ -313,6 +313,14 @@ export default function AuthPage() {
                 className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Create Student Account'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('login')}
+                className="w-full py-2.5 px-4 border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors text-sm"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                Back to Sign In
               </button>
             </form>
           )}
